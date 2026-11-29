@@ -8,7 +8,7 @@ Little helpers for working with Slack bots 🤖 in Django.
 
 This project aims to implement helpful features for Slack bots and to provide reusable Django apps with database integration.
 
-## ✨ Features
+## Features
 
 - Reusable Django app for Slack messaging with various messaging backends for different environments
 - Database-backed Slack messaging policies with simple dictionary-based templates
@@ -25,7 +25,7 @@ And more on the future roadmap...
 
 Currently it is focused on messaging features. In the future, we hope to add more helpful Slack bot features across the ecosystem, such as event subscriptions, modals, and bot interactions.
 
-## 🚀 Quick start
+## Quick start
 
 > [!WARNING]
 > This project is still in early development and not recommended for production use.
@@ -98,10 +98,10 @@ message = slack_message(
 
 Please check the [documentation](https://lasuillard-s.github.io/django-slack-tools/) for more examples and details.
 
-## 💖 Contributing
+## Contributing
 
 All contributions and help are welcome. Please check the [CONTRIBUTING.md](./CONTRIBUTING.md) file for contribution guides.
 
-## 📜 License
+## License
 
 This project is licensed under the terms of the MIT license.

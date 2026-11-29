@@ -1,12 +1,12 @@
-# 💝 Contributing
+# Contributing
 
 Thank you for your interest in contributing to this project, **django-slack-tools**!
 
-## 🐛 Reporting issues
+## Reporting issues
 
 Please report issues in our [GitHub repository](https://github.com/lasuillard-s/django-slack-tools/issues). Before submitting an issue, please search for existing issues to avoid duplicates.
 
-## 🏗️ Project overview
+## Project overview
 
 This project provides utilities and examples to help you integrate Slack into your Django project. Key features include:
 
@@ -14,7 +14,7 @@ This project provides utilities and examples to help you integrate Slack into yo
 - Various templates for Slack messages, including Python dictionary-based templates, XML templates, and more
 - Slack integration features for core Django ecosystem tools such as Celery
 
-### 🛠️ Tech stack
+### Tech stack
 
 This project uses the following tech stack:
 
@@ -26,7 +26,7 @@ This project uses the following tech stack:
 - [pytest](https://docs.pytest.org/en/latest) for testing
 - [MkDocs](https://www.mkdocs.org) for documentation
 
-### 📂 Key directory structure
+### Key directory structure
 
 - `django_slack_tools/`: The project's source code
 - `docs/`: Project documentation
@@ -40,11 +40,11 @@ This project uses the following tech stack:
 - `noxfile.py`: Nox configuration for testing
 - `pyproject.toml`: Project dependencies and configuration
 
-## 🔧 Set up the development environment
+## Set up the development environment
 
 For development, the following tools are required:
 
-### ❄️ Tools managed via Nix Flakes
+### Tools managed via Nix Flakes
 
 This repository uses [Nix Flakes](https://nix.dev/concepts/flakes.html) to manage tools. The following tools are automatically installed (requires `nix` to be installed):
 
@@ -58,15 +58,15 @@ Simply run `nix develop` to start the development environment, then run `just in
 
 If you prefer using a [Dev Container](https://containers.dev), a configuration file ([devcontainer.json](./.devcontainer.example/devcontainer.json)) is provided with Nix pre-installed.
 
-## ✅ Verifying changes
+## Verifying changes
 
 Before pushing your code, verify that your changes adhere to the project's coding standards. Run `just ci` to execute all necessary linters, formatters, and tests. Alternatively, let the `pre-commit` hooks handle this automatically.
 
-## ✨ Submitting changes
+## Submitting changes
 
 Feel free to submit pull requests on GitHub. Before opening a PR, ensure your changes pass all checks by running `just ci`.
 
-## 🚀 Release process
+## Release process
 
 This project's distribution is built using `uv` and published to PyPI via GitHub Actions. To release a new version, follow these steps:
 
