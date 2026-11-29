@@ -4,13 +4,13 @@ Simple To Do bot example built with `django-slack-tools`.
 
 This is a simple demo application. I plan to add more useful and interesting examples in the future.
 
-## ✨ Features
+## Features
 
 - Show recent To Do items from the app home
 - Create or mark a To Do as done from Slack shortcuts via modals
 - Notify a Slack channel when a To Do is created or updated using Django signals
 
-## 🤖 Create Slack app
+## Create Slack app
 
 This example uses event subscription and messaging features. As Slack [documentation](https://api.slack.com/start/building/bolt-python) suggests, it is recommended to use [ngrok](https://ngrok.com/) for this.
 
@@ -25,7 +25,7 @@ Required scopes for the bot to fully work (including admin pages):
 - `usergroups:read`
 - `users:read`
 
-## 🚀 Run application
+## Run application
 
 Run `just show` to install, configure, and run the application. Follow the instructions in the terminal. Once the server has started, open a new terminal and run `ngrok` for event subscription.
 
