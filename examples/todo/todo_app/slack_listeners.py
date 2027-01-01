@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 @app.event("app_home_opened")
 def update_home_tab(client: WebClient, event: dict) -> None:
     """Show the user's To Do list when App Home is opened."""
-    recent_todos = Todo.objects.filter(completed=False).order_by("-last_modified")[:5]  # type: ignore[attr-defined]
+    recent_todos = Todo.objects.filter(completed=False).order_by("-last_modified")[:5]
     recent_todo_element = {
         "type": "rich_text",
         "elements": [
@@ -140,7 +140,7 @@ def handle_submission_create_todo(ack: Ack, body: dict) -> None:
     """Handle submission of a new To Do."""
     ack()
     values = body["view"]["state"]["values"]
-    Todo.objects.create(  # type: ignore[attr-defined]
+    Todo.objects.create(
         title=values["title"]["plain_text_input-action"]["value"],
         description=values["description"]["plain_text_input-action"]["value"] or "",
     )
@@ -155,7 +155,7 @@ def mark_todo_completed(
     """Shortcut to mark a To Do as completed."""
     logger.info("Received a body: %r", body)
     ack()
-    incomplete_todos = Todo.objects.filter(completed=False).order_by("-last_modified")  # type: ignore[attr-defined]
+    incomplete_todos = Todo.objects.filter(completed=False).order_by("-last_modified")
     options = [
         {
             "text": {
@@ -163,7 +163,7 @@ def mark_todo_completed(
                 "text": todo.title,
                 "emoji": True,
             },
-            "value": str(todo.id),
+            "value": str(todo.pk),
         }
         for todo in incomplete_todos
     ]
@@ -205,7 +205,7 @@ def handle_submission_mark_todo_completed(ack: Ack, body: dict) -> None:
     """Handle submission of a new To Do."""
     ack()
     id_ = body["view"]["state"]["values"]["choice"]["static_select-action"]["selected_option"]["value"]
-    todo = Todo.objects.get(id=id_)  # type: ignore[attr-defined]
+    todo = Todo.objects.get(id=id_)
     todo.completed = True
     todo.save()
 

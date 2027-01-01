@@ -34,7 +34,7 @@ def notify_for_update(
 ) -> None:
     """Send a Slack message if new To Do created or existing instance updated."""
     try:
-        old_instance = Todo.objects.get(pk=instance.pk)  # type: ignore[attr-defined]
+        old_instance = Todo.objects.get(pk=instance.pk)
     except Todo.DoesNotExist:
         return
 

@@ -38,25 +38,28 @@ class TestMessenger:
         Messenger(**kwargs)
 
         # All template loaders should be inherited from `BaseTemplateLoader`
+        invalid: dict[str, Any] = {"template_loaders": [DjangoTemplateLoader(), object()]}
         with pytest.raises(
             TypeError,
             match=r"Expected inherited from <class '.+\.BaseTemplateLoader'>, got <class 'object'>",
         ):
-            Messenger(**(kwargs | {"template_loaders": [DjangoTemplateLoader(), object()]}))
+            Messenger(**(kwargs | invalid))
 
         # All middlewares should be inherited from `BaseMiddleware`
+        invalid = {"middlewares": [DjangoDatabasePersister(), object()]}
         with pytest.raises(
             TypeError,
             match=r"Expected inherited from <class '.+\.BaseMiddleware'>, got <class 'object'>",
         ):
-            Messenger(**(kwargs | {"middlewares": [DjangoDatabasePersister(), object()]}))
+            Messenger(**(kwargs | invalid))
 
         # Messaging backend should be inherited from `BaseBackend`
+        invalid = {"messaging_backend": object()}
         with pytest.raises(
             TypeError,
             match=r"Expected inherited from <class '.+\.BaseBackend'>, got <class 'object'>",
         ):
-            Messenger(**(kwargs | {"messaging_backend": object()}))
+            Messenger(**(kwargs | invalid))
 
     def test_send(self) -> None:
         """Test `.send()` shortcut method, which wraps `.send_request()` for convenience."""
